@@ -4,8 +4,8 @@
 var WidgetMetadata = {
   id: "wwplayer.cn.hot.ranks",
   title: "国内实时热榜与追新大屏",
-  description: "聚合全网近期爆火剧集/电影大屏轮播，以及本周国剧、美剧、动漫、流媒体电影实时热榜（保持 TMDB 原生评分与简介，自动联动 Emby 跨服播放）。",
-  version: "1.1.0",
+  description: "聚合每日全网飙升大屏、豆瓣实时爆火总榜、本周国剧/美剧/动漫/流媒体电影，以及 Netflix/Apple TV+/Disney+/HBO/Prime 国际流媒体热榜（保持 TMDB 原生评分与简介，自动联动 Emby 跨服播放）。",
+  version: "2.0.0",
   author: "Antigravity",
   globalParams: [
     {
@@ -22,12 +22,32 @@ var WidgetMetadata = {
   ],
   modules: [
     {
+      id: "daily_fresh_hero",
+      title: "⚡ 每日全球飙升大屏（日更推荐）",
+      description: "融合 TMDB 今日全球飙升、豆瓣实时热播剧集、已出源流媒体电影与本季热门动漫，每日滚动换新，剔除老片/纪录片/未上映画饼，专为大屏轮播防审美疲劳设计。",
+      type: "media_list",
+      functionName: "loadDailyFreshHero",
+      cacheDuration: 600,
+      params: [
+        {
+          name: "includeVariety",
+          title: "是否包含综艺真人秀",
+          type: "enumeration",
+          defaultValue: "no",
+          enumOptions: [
+            { title: "仅电影 / 电视剧 / 动漫（推荐）", value: "no" },
+            { title: "包含热门综艺", value: "yes" }
+          ]
+        }
+      ]
+    },
+    {
       id: "hero_banner",
-      title: "🔥 首页大屏轮播（爆火精选）",
-      description: "交错抽取近期最火的剧集、电影与动漫 Top 15，强制过滤高清横版背景图，专为首页顶部背景轮播设计。",
+      title: "🔥 首页大屏轮播（国内爆火精选）",
+      description: "交错抽取国内豆瓣近期最火的剧集、已出源流媒体电影与动漫 Top 15，强制过滤高清横版背景图，专为首页顶部背景轮播设计。",
       type: "media_list",
       functionName: "loadHeroBanner",
-      cacheDuration: 1800,
+      cacheDuration: 900,
       params: [
         {
           name: "includeVariety",
@@ -162,6 +182,51 @@ var WidgetMetadata = {
         },
         { name: "page", type: "page", startPage: 1 }
       ]
+    },
+    {
+      id: "streaming_originals",
+      title: "🌍 国际流媒体热门新片/新剧",
+      description: "直连 TMDB 实时拉取 Netflix、Apple TV+、Disney+、HBO/Max、Prime Video 近期热播或最新上线的流媒体大片与剧集。",
+      type: "media_list",
+      functionName: "loadStreamingOriginals",
+      cacheDuration: 900,
+      params: [
+        {
+          name: "platform",
+          title: "流媒体平台",
+          type: "enumeration",
+          defaultValue: "all",
+          enumOptions: [
+            { title: "五大平台聚合（Netflix/Apple/Disney/HBO/Prime）", value: "all" },
+            { title: "Netflix", value: "netflix" },
+            { title: "Apple TV+", value: "apple" },
+            { title: "Disney+", value: "disney" },
+            { title: "HBO / Max", value: "hbo" },
+            { title: "Prime Video", value: "prime" }
+          ]
+        },
+        {
+          name: "mediaKind",
+          title: "内容类型",
+          type: "enumeration",
+          defaultValue: "tv",
+          enumOptions: [
+            { title: "流媒体剧集", value: "tv" },
+            { title: "流媒体电影", value: "movie" }
+          ]
+        },
+        {
+          name: "sortBy",
+          title: "排序方式",
+          type: "enumeration",
+          defaultValue: "hot",
+          enumOptions: [
+            { title: "近期最火", value: "hot" },
+            { title: "最新上线", value: "latest" }
+          ]
+        },
+        { name: "page", type: "page", startPage: 1 }
+      ]
     }
   ]
 };
@@ -221,6 +286,31 @@ function extractReleaseYear(dateStr) {
   var text = String(dateStr || "").trim();
   return /^\d{4}/.test(text) ? Number(text.slice(0, 4)) : 0;
 }
+
+function isTmdbExcludedHeroGenre(candidate, includeVariety) {
+  if (includeVariety) return false;
+  var genres = Array.isArray(candidate && candidate.genre_ids) ? candidate.genre_ids : [];
+  // 99: 纪录片, 10764: 真人秀, 10767: 脱口秀, 10763: 新闻
+  return genres.indexOf(99) >= 0 || genres.indexOf(10764) >= 0 || genres.indexOf(10767) >= 0 || genres.indexOf(10763) >= 0;
+}
+
+var STREAMING_NETWORKS = {
+  all: "213|2552|2739|49|3186|1024",
+  netflix: "213",
+  apple: "2552",
+  disney: "2739",
+  hbo: "49|3186",
+  prime: "1024"
+};
+
+var STREAMING_PROVIDERS = {
+  all: "8|350|337|1899|119",
+  netflix: "8",
+  apple: "350",
+  disney: "337",
+  hbo: "1899",
+  prime: "119"
+};
 
 function getSharedCacheItem(key) {
   try {
@@ -458,6 +548,87 @@ async function mapDoubanListToTmdb(items, defaultMediaType, language, options) {
   return output;
 }
 
+// 0. 每日全球飙升大屏（日更不重复：豆瓣热播剧 + TMDB今日全球飙升 + 流媒体新电影 + 本季新番）
+async function loadDailyFreshHero(params) {
+  var lang = (params && params.language) || "zh-CN";
+  var includeVariety = String((params && params.includeVariety) || "no") === "yes";
+  var minYear = new Date().getFullYear() - 1;
+  var todayStr = todayIsoDate();
+
+  var results = await Promise.all([
+    fetchDoubanRexxar("tv_real_time_hotest", 1, 10).catch(function() { return []; }),
+    Widget.tmdb.get("/trending/all/day", { params: { language: lang, page: 1 } }).catch(function() { return { results: [] }; }),
+    fetchDoubanRexxar("movie_hot_gaia", 1, 10).catch(function() { return []; }),
+    fetchDoubanRexxar("tv_animation", 1, 8).catch(function() { return []; })
+  ]);
+
+  function keepDoubanHero(item) {
+    if (!item || !item.title) return false;
+    var itemYear = extractYear(item);
+    if (itemYear > 0 && itemYear < minYear) return false;
+    if (!includeVariety && (isPureVarietyShow(item) || isDocumentary(item))) return false;
+    return true;
+  }
+
+  var doubanTv = results[0].filter(keepDoubanHero).slice(0, 6);
+  var doubanMovie = results[2].filter(keepDoubanHero).slice(0, 6);
+  var doubanAnime = results[3].filter(keepDoubanHero).slice(0, 5);
+
+  var tmdbRaw = (results[1] && Array.isArray(results[1].results)) ? results[1].results : [];
+  var tmdbDirectEntries = [];
+  for (var t = 0; t < tmdbRaw.length; t++) {
+    var cand = tmdbRaw[t];
+    if (!cand || !cand.id) continue;
+    var mType = String(cand.media_type || "").toLowerCase();
+    if (mType !== "movie" && mType !== "tv") continue;
+    if (!cand.backdrop_path) continue;
+    if (isTmdbExcludedHeroGenre(cand, includeVariety)) continue;
+    var formatted = formatTmdbEntry(cand, mType);
+    if (!formatted) continue;
+    var relDate = String(formatted.releaseDate || "").trim();
+    var relYear = extractReleaseYear(relDate);
+    if (relYear > 0 && relYear < minYear) continue;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(relDate) && relDate > todayStr) continue;
+    tmdbDirectEntries.push(formatted);
+    if (tmdbDirectEntries.length >= 8) break;
+  }
+
+  var doubanInterleaved = [];
+  var dMax = Math.max(doubanTv.length, doubanMovie.length, doubanAnime.length);
+  for (var i = 0; i < dMax; i++) {
+    if (i < doubanTv.length) doubanInterleaved.push(Object.assign({}, doubanTv[i], { type: "tv" }));
+    if (i < doubanMovie.length) doubanInterleaved.push(Object.assign({}, doubanMovie[i], { type: "movie" }));
+    if (i < doubanAnime.length) doubanInterleaved.push(Object.assign({}, doubanAnime[i], { type: "tv" }));
+  }
+
+  var doubanMapped = await mapDoubanListToTmdb(doubanInterleaved, "tv", lang, {
+    requireBackdrop: true,
+    onlyReleased: true,
+    minYear: minYear,
+    maxItems: 12
+  });
+
+  // 交替合并豆瓣国内热点与 TMDB 今日全球飙升，去重后输出 Top 16
+  var seen = new Set();
+  var merged = [];
+  var maxLen = Math.max(doubanMapped.length, tmdbDirectEntries.length);
+  for (var k = 0; k < maxLen; k++) {
+    var pair = [];
+    if (k < doubanMapped.length) pair.push(doubanMapped[k]);
+    if (k < tmdbDirectEntries.length) pair.push(tmdbDirectEntries[k]);
+    for (var p = 0; p < pair.length; p++) {
+      var entry = pair[p];
+      if (!entry || !entry.id) continue;
+      var uKey = entry.mediaType + ":" + entry.id;
+      if (seen.has(uKey)) continue;
+      seen.add(uKey);
+      merged.push(entry);
+      if (merged.length >= 16) return merged;
+    }
+  }
+  return merged;
+}
+
 // 1. 首页大屏轮播（爆火精选：近期已出片源电影 + 热播剧集 + 热门动漫交错混排，过滤老片/纪录片/未上映大片）
 async function loadHeroBanner(params) {
   var lang = (params && params.language) || "zh-CN";
@@ -582,4 +753,48 @@ async function loadStreamingMovies(params) {
     items = await fetchDoubanRexxar("movie_hot_gaia", page, PAGE_SIZE);
   }
   return await mapDoubanListToTmdb(items, "movie", lang);
+}
+
+// 9. 国际流媒体热门新片/新剧（直连 TMDB Discover：Netflix / Apple TV+ / Disney+ / HBO / Prime Video）
+async function loadStreamingOriginals(params) {
+  var lang = (params && params.language) || "zh-CN";
+  var platform = String((params && params.platform) || "all");
+  var mediaKind = String((params && params.mediaKind) || "tv") === "movie" ? "movie" : "tv";
+  var sortBy = String((params && params.sortBy) || "hot");
+  var page = Math.max(1, Number((params && params.page) || 1));
+  var todayStr = todayIsoDate();
+
+  var data;
+  if (mediaKind === "movie") {
+    data = await Widget.tmdb.get("/discover/movie", {
+      params: {
+        language: lang,
+        page: page,
+        watch_region: "US",
+        with_watch_providers: STREAMING_PROVIDERS[platform] || STREAMING_PROVIDERS.all,
+        sort_by: sortBy === "latest" ? "primary_release_date.desc" : "popularity.desc",
+        "primary_release_date.lte": todayStr,
+        "vote_count.gte": sortBy === "latest" ? 10 : 30
+      }
+    });
+  } else {
+    data = await Widget.tmdb.get("/discover/tv", {
+      params: {
+        language: lang,
+        page: page,
+        with_networks: STREAMING_NETWORKS[platform] || STREAMING_NETWORKS.all,
+        sort_by: sortBy === "latest" ? "first_air_date.desc" : "popularity.desc",
+        "first_air_date.lte": todayStr,
+        "vote_count.gte": sortBy === "latest" ? 5 : 20
+      }
+    });
+  }
+
+  var results = (data && Array.isArray(data.results)) ? data.results : [];
+  var output = [];
+  for (var i = 0; i < results.length; i++) {
+    var entry = formatTmdbEntry(results[i], mediaKind);
+    if (entry) output.push(entry);
+  }
+  return output;
 }
