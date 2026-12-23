@@ -524,6 +524,8 @@ class EmbyClient:
         timeout: int,
         batch_size: int = 20,
         name: str = "primary",
+        username: str = "",
+        password: str = "",
     ) -> None:
         cleaned = server_url.strip().rstrip("/")
         if cleaned.lower().endswith("/emby"):
@@ -534,24 +536,61 @@ class EmbyClient:
         self.timeout = timeout
         self.batch_size = max(1, batch_size)
         self.name = name
+        self.username = username.strip()
+        self.password = password
+
+    def _auth_header(self) -> str:
+        return (
+            'MediaBrowser Client="WWPlayer", Device="Curator", '
+            'DeviceId="wwplayer-emby-curator-v3", Version="3.0.0"'
+        )
 
     def _headers(self) -> dict[str, str]:
-        return {
+        headers = {
             "Accept": "application/json",
-            "X-Emby-Token": self.api_key,
-            "X-Emby-Authorization": (
-                'MediaBrowser Client="WWPlayer", Device="Curator", '
-                'DeviceId="wwplayer-emby-curator-v3", Version="3.0.0"'
-            ),
+            "X-Emby-Authorization": self._auth_header(),
             "User-Agent": "WWPlayer/3.0.0 (Linux; EmbyCurator)",
         }
+        if self.api_key:
+            headers["X-Emby-Token"] = self.api_key
+        return headers
+
+    def authenticate(self) -> bool:
+        """使用账号密码（支持空密码）向 /emby/Users/AuthenticateByName 换取有效 AccessToken 与 UserId。"""
+        if not self.username:
+            return False
+        url = f"{self.server_url}/emby/Users/AuthenticateByName"
+        body = json.dumps({"Username": self.username, "Pw": self.password}).encode("utf-8")
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "X-Emby-Authorization": self._auth_header(),
+            "User-Agent": "WWPlayer/3.0.0 (Linux; EmbyCurator)",
+        }
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        token = str((data or {}).get("AccessToken") or "").strip()
+        uid = str(((data or {}).get("User") or {}).get("Id") or "").strip()
+        if not token:
+            return False
+        self.api_key = token
+        if uid:
+            self.user_id = uid
+        log(f"Emby [{self.name}] 已自动签发/刷新 AccessToken（支持空密码自愈）")
+        return True
+
+    def ensure_authenticated(self) -> None:
+        if not self.api_key and self.username:
+            self.authenticate()
 
     def _items_base_path(self) -> str:
         if self.user_id:
             return f"/emby/Users/{urllib.parse.quote(self.user_id)}/Items"
         return "/emby/Items"
 
-    def _query_provider_ids(self, provider_ids: list[str]) -> list[dict[str, Any]]:
+    def _query_provider_ids(self, provider_ids: list[str], allow_reauth: bool = True) -> list[dict[str, Any]]:
+        self.ensure_authenticated()
         params: dict[str, Any] = {
             "AnyProviderIdEquals": ",".join(provider_ids),
             "IncludeItemTypes": "Movie,Series",
@@ -561,7 +600,12 @@ class EmbyClient:
             "Limit": str(max(50, len(provider_ids) * 4)),
         }
         url = f"{self.server_url}{self._items_base_path()}?{urllib.parse.urlencode(params)}"
-        data = http_get_json(url, headers=self._headers(), timeout=self.timeout)
+        try:
+            data = http_get_json(url, headers=self._headers(), timeout=self.timeout)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 401 and allow_reauth and self.username and self.authenticate():
+                return self._query_provider_ids(provider_ids, allow_reauth=False)
+            raise
         return list((data or {}).get("Items") or [])
 
     def fetch_first_episode_sample(self, series_id: str) -> dict[str, Any] | None:
@@ -879,22 +923,30 @@ def run_curation(args: argparse.Namespace) -> int:
     primary_url = get_cfg(env_map, "EMBY_SERVER_URL")
     primary_key = get_cfg(env_map, "EMBY_API_KEY")
     primary_uid = get_cfg(env_map, "EMBY_USER_ID")
-    if primary_url and primary_key:
+    primary_user = get_cfg(env_map, "EMBY_USERNAME")
+    primary_pwd = os.environ.get("EMBY_PASSWORD", env_map.get("EMBY_PASSWORD", ""))
+    if primary_url and (primary_key or primary_user):
         emby_servers.append({
             "name": get_cfg(env_map, "EMBY_SERVER_NAME", "primary"),
             "url": primary_url,
             "key": primary_key,
             "uid": primary_uid,
+            "user": primary_user,
+            "pwd": primary_pwd,
         })
     secondary_url = get_cfg(env_map, "EMBY_SECONDARY_SERVER_URL")
     secondary_key = get_cfg(env_map, "EMBY_SECONDARY_API_KEY")
     secondary_uid = get_cfg(env_map, "EMBY_SECONDARY_USER_ID")
-    if secondary_url and secondary_key:
+    secondary_user = get_cfg(env_map, "EMBY_SECONDARY_USERNAME")
+    secondary_pwd = os.environ.get("EMBY_SECONDARY_PASSWORD", env_map.get("EMBY_SECONDARY_PASSWORD", ""))
+    if secondary_url and (secondary_key or secondary_user):
         emby_servers.append({
             "name": get_cfg(env_map, "EMBY_SECONDARY_SERVER_NAME", "secondary"),
             "url": secondary_url,
             "key": secondary_key,
             "uid": secondary_uid,
+            "user": secondary_user,
+            "pwd": secondary_pwd,
         })
     tmdb_key = get_cfg(env_map, "TMDB_API_KEY")
     tmdb_bearer = get_cfg(env_map, "TMDB_BEARER_TOKEN")
@@ -958,7 +1010,14 @@ def run_curation(args: argparse.Namespace) -> int:
         reachable_servers = 0
         for srv in emby_servers:
             client = EmbyClient(
-                srv["url"], srv["key"], srv["uid"], timeout, batch_size=batch_size, name=srv["name"]
+                srv["url"],
+                srv["key"],
+                srv["uid"],
+                timeout,
+                batch_size=batch_size,
+                name=srv["name"],
+                username=srv.get("user", ""),
+                password=srv.get("pwd", ""),
             )
             try:
                 srv_matches = client.lookup_by_tmdb_ids(lookup_keys)
