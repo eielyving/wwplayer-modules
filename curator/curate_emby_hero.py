@@ -516,7 +516,15 @@ class TmdbClient:
 
 
 class EmbyClient:
-    def __init__(self, server_url: str, api_key: str, user_id: str, timeout: int, batch_size: int = 20) -> None:
+    def __init__(
+        self,
+        server_url: str,
+        api_key: str,
+        user_id: str,
+        timeout: int,
+        batch_size: int = 20,
+        name: str = "primary",
+    ) -> None:
         cleaned = server_url.strip().rstrip("/")
         if cleaned.lower().endswith("/emby"):
             cleaned = cleaned[:-5]
@@ -525,11 +533,17 @@ class EmbyClient:
         self.user_id = user_id
         self.timeout = timeout
         self.batch_size = max(1, batch_size)
+        self.name = name
 
     def _headers(self) -> dict[str, str]:
         return {
             "Accept": "application/json",
             "X-Emby-Token": self.api_key,
+            "X-Emby-Authorization": (
+                'MediaBrowser Client="WWPlayer", Device="Curator", '
+                'DeviceId="wwplayer-emby-curator-v3", Version="3.0.0"'
+            ),
+            "User-Agent": "WWPlayer/3.0.0 (Linux; EmbyCurator)",
         }
 
     def _items_base_path(self) -> str:
@@ -861,9 +875,27 @@ def atomic_write_json(path_str: str, payload: Any) -> None:
 
 def run_curation(args: argparse.Namespace) -> int:
     env_map = load_env_file(args.env_file)
-    emby_url = get_cfg(env_map, "EMBY_SERVER_URL")
-    emby_key = get_cfg(env_map, "EMBY_API_KEY")
-    emby_user_id = get_cfg(env_map, "EMBY_USER_ID")
+    emby_servers: list[dict[str, str]] = []
+    primary_url = get_cfg(env_map, "EMBY_SERVER_URL")
+    primary_key = get_cfg(env_map, "EMBY_API_KEY")
+    primary_uid = get_cfg(env_map, "EMBY_USER_ID")
+    if primary_url and primary_key:
+        emby_servers.append({
+            "name": get_cfg(env_map, "EMBY_SERVER_NAME", "primary"),
+            "url": primary_url,
+            "key": primary_key,
+            "uid": primary_uid,
+        })
+    secondary_url = get_cfg(env_map, "EMBY_SECONDARY_SERVER_URL")
+    secondary_key = get_cfg(env_map, "EMBY_SECONDARY_API_KEY")
+    secondary_uid = get_cfg(env_map, "EMBY_SECONDARY_USER_ID")
+    if secondary_url and secondary_key:
+        emby_servers.append({
+            "name": get_cfg(env_map, "EMBY_SECONDARY_SERVER_NAME", "secondary"),
+            "url": secondary_url,
+            "key": secondary_key,
+            "uid": secondary_uid,
+        })
     tmdb_key = get_cfg(env_map, "TMDB_API_KEY")
     tmdb_bearer = get_cfg(env_map, "TMDB_BEARER_TOKEN")
     language = get_cfg(env_map, "TMDB_LANGUAGE", "zh-CN")
@@ -901,34 +933,68 @@ def run_curation(args: argparse.Namespace) -> int:
         log("候选池为空，跳过覆盖输出文件")
         return 1
 
-    # 核验 Emby 现货
+    # 核验 Emby 现货（支持单服或主/备双服联合核验：任一服有货即入选，任一服已看即过滤，规格取高者）
     emby_matches: dict[tuple[str, str], dict[str, Any]] = {}
-    sample_episodes: dict[str, dict[str, Any] | None] = {}
+    played_keys: set[tuple[str, str]] = set()
+    best_quality: dict[tuple[str, str], tuple[int, list[str]]] = {}
     if mock_data is not None:
+        sample_episodes: dict[str, dict[str, Any] | None] = dict(mock_data.get("sampleEpisodes") or {})
         for row in mock_data.get("embyItems") or []:
             m_type = "movie" if str(row.get("Type") or "").lower() == "movie" else "tv"
             tid = str((row.get("ProviderIds") or {}).get("Tmdb") or (row.get("ProviderIds") or {}).get("tmdb") or "").strip()
-            if tid:
-                emby_matches[(m_type, tid)] = row
-        sample_episodes = dict(mock_data.get("sampleEpisodes") or {})
+            if not tid:
+                continue
+            key = (m_type, tid)
+            emby_matches[key] = row
+            if bool((row.get("UserData") or {}).get("Played")):
+                played_keys.add(key)
+            else:
+                q_bonus, q_tags = analyze_emby_quality(row, sample_episodes.get(str(row.get("Id") or "")))
+                if key not in best_quality or q_bonus > best_quality[key][0]:
+                    best_quality[key] = (q_bonus, q_tags)
         log(f"[mock] 载入模拟 Emby 条目 {len(emby_matches)} 部")
-    elif emby_url and emby_key:
-        emby = EmbyClient(emby_url, emby_key, emby_user_id, timeout, batch_size=batch_size)
+    elif emby_servers:
         lookup_keys = [(c["entry"]["mediaType"], c["entry"]["tmdbId"]) for c in candidates]
-        emby_matches = emby.lookup_by_tmdb_ids(lookup_keys)
-        log(f"Emby 现货命中 {len(emby_matches)} / {len(candidates)} 部")
-        # 剧集层级通常不含视频流信息，仅对命中的未看剧集补查首集规格
-        series_to_probe = [
-            it for (m_type, _), it in emby_matches.items()
-            if m_type == "tv" and not bool((it.get("UserData") or {}).get("Played")) and it.get("Id")
-        ]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, max_concurrency)) as pool:
-            futs = {pool.submit(emby.fetch_first_episode_sample, str(s["Id"])): str(s["Id"]) for s in series_to_probe}
-            for fut, sid in futs.items():
-                try:
-                    sample_episodes[sid] = fut.result()
-                except Exception:
-                    sample_episodes[sid] = None
+        reachable_servers = 0
+        for srv in emby_servers:
+            client = EmbyClient(
+                srv["url"], srv["key"], srv["uid"], timeout, batch_size=batch_size, name=srv["name"]
+            )
+            try:
+                srv_matches = client.lookup_by_tmdb_ids(lookup_keys)
+                reachable_servers += 1
+                log(f"Emby [{srv['name']}] 现货命中 {len(srv_matches)} / {len(candidates)} 部")
+            except Exception as exc:
+                log(f"Emby [{srv['name']}] 查询失败（已跳过继续）：{type(exc).__name__}: {exc}")
+                continue
+
+            # 仅对命中的未看剧集补查首集视频流规格
+            series_to_probe = [
+                it for (m_type, _), it in srv_matches.items()
+                if m_type == "tv" and not bool((it.get("UserData") or {}).get("Played")) and it.get("Id")
+            ]
+            srv_samples: dict[str, dict[str, Any] | None] = {}
+            with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, max_concurrency)) as pool:
+                futs = {pool.submit(client.fetch_first_episode_sample, str(s["Id"])): str(s["Id"]) for s in series_to_probe}
+                for fut, sid in futs.items():
+                    try:
+                        srv_samples[sid] = fut.result()
+                    except Exception:
+                        srv_samples[sid] = None
+
+            for key, item in srv_matches.items():
+                emby_matches[key] = item
+                if bool((item.get("UserData") or {}).get("Played")):
+                    played_keys.add(key)
+                    continue
+                q_bonus, q_tags = analyze_emby_quality(item, srv_samples.get(str(item.get("Id") or "")))
+                if key not in best_quality or q_bonus > best_quality[key][0]:
+                    best_quality[key] = (q_bonus, q_tags)
+
+        if reachable_servers == 0:
+            log("所有配置的 Emby 服务器均不可达，终止并保留原输出文件")
+            return 1
+        log(f"Emby 联合去重总命中 {len(emby_matches)} / {len(candidates)} 部（覆盖 {reachable_servers}/{len(emby_servers)} 服）")
     elif args.dry_run:
         log("[dry-run] 未配置 EMBY_SERVER_URL/EMBY_API_KEY，跳过 Emby 现货过滤，仅预览候选池")
     else:
@@ -944,16 +1010,14 @@ def run_curation(args: argparse.Namespace) -> int:
     for cand in candidates:
         entry = dict(cand["entry"])
         key = (entry["mediaType"], entry["tmdbId"])
-        if mock_data is not None or (emby_url and emby_key):
-            emby_item = emby_matches.get(key)
-            if emby_item is None:
+        if mock_data is not None or emby_servers:
+            if key not in emby_matches:
                 skipped_missing += 1
                 continue
-            if bool((emby_item.get("UserData") or {}).get("Played")):
+            if key in played_keys:
                 skipped_played += 1
                 continue
-            sample_ep = sample_episodes.get(str(emby_item.get("Id") or ""))
-            quality_bonus, quality_tags = analyze_emby_quality(emby_item, sample_ep)
+            quality_bonus, quality_tags = best_quality.get(key, (0, []))
         else:
             quality_bonus, quality_tags = 0, []
 
