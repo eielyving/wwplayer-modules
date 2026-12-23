@@ -44,7 +44,7 @@ https://raw.githubusercontent.com/eielyving/wwplayer-modules/main/wwplayer_cn_ho
 - [curator/curate_emby_hero.py](curator/curate_emby_hero.py)：拉取豆瓣实时热榜 + TMDB 每日飙升/流媒体新片 → 批量按 `AnyProviderIdEquals=tmdb.<id>` 核验主力 Emby 现货并过滤 `Played=true` 已看完影片 → 按 4K / 杜比视界 / HDR / 杜比音效（含剧集首集探测）加权排序 → 调 TMDB `/images?include_image_language=null,zh,en` 优先挑选 `iso_639_1 == null` 的纯无字 16:9 高清剧照 → 原子写入标准 WWPlayer 契约 7 兼容静态 JSON（空结果保护不覆盖旧有效文件）。
 - [curator/run_and_publish.sh](curator/run_and_publish.sh)：`cron` 调度入口；执行策展成功后通过仓库专用 Deploy Key 将仅含公开 TMDB 元数据的 `hero_curated.json` 推送至 `curated-data` 分支（质检报告 `hero_curated_report.json` 仅留 VPS 本机）。
 - [curator/emby-curator.env.example](curator/emby-curator.env.example)：配置模板（部署后位于 `/etc/emby-curator.env`，权限 `chmod 600`，**严禁入仓**）。
-- [curator/deploy_aws_curator.sh](curator/deploy_aws_curator.sh)：一键部署脚本（按系统实时偏移量 `date +%z` 自动换算至每日 `06:00 CST` 并配置 `logrotate`）。
+- [curator/deploy_aws_curator.sh](curator/deploy_aws_curator.sh)：一键部署脚本（优先注册原生 `systemd timer` 每日 `06:00 Asia/Shanghai` 一次执行退出，无 `systemd` 时自动回退 `/etc/cron.d` 与 `logrotate`）。
 
 ### 部署与试运行流程（在 `aws` 上执行）
 ```bash
