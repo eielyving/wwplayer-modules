@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "generator": "wwplayer-emby-curator/3.0.0",
-  "generatedAt": "2026-12-23T15:04:17+08:00",
-  "expiresAt": "2026-12-24T16:04:17+08:00",
-  "sourceCount": 48,
-  "verifiedInEmbyCount": 33,
+  "generatedAt": "2026-12-24T06:01:04+08:00",
+  "expiresAt": "2026-12-25T07:01:04+08:00",
+  "sourceCount": 54,
+  "verifiedInEmbyCount": 36,
   "items": [
     {
       "id": "256726",
@@ -19,16 +19,28 @@
       "rating": 7.8
     },
     {
+      "id": "284200",
+      "tmdbId": "284200",
+      "type": "tmdb",
+      "mediaType": "tv",
+      "title": "新聊斋",
+      "posterPath": "/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg",
+      "backdropPath": "/o8xpiyAPLeVZSRrjoi2YXAerLov.jpg",
+      "releaseDate": "2026-12-16",
+      "description": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
+      "rating": 7.833
+    },
+    {
       "id": "1483525",
       "tmdbId": "1483525",
       "type": "tmdb",
       "mediaType": "movie",
-      "title": "假如爱有如果",
+      "title": "可能的爱",
       "posterPath": "/7o6hwgUhpWjm1UqLu5IKuXXfxvP.jpg",
       "backdropPath": "/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
       "releaseDate": "2026-09-23",
-      "description": "在这个故事中，两对已婚夫妇——失业工人和妻子与纪录片制作人和丈夫——因拍摄纪录片而相遇，各自面对不同的人生和隐藏的欲望。",
-      "rating": 7.281
+      "description": "一对失业夫妻遇上一对纪录片导演夫妇，并直面他们内心深处的渴望。",
+      "rating": 7.3
     },
     {
       "id": "1623160",
@@ -40,19 +52,19 @@
       "backdropPath": "/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
       "releaseDate": "2026-12-11",
       "description": "一名男子走进警局自首，却很快揭露一场更大的阴谋，将众人卷入一场与离奇谋杀案有关的诡谲游戏。",
-      "rating": 7.863
+      "rating": 7.858
     },
     {
-      "id": "284200",
-      "tmdbId": "284200",
+      "id": "1391021",
+      "tmdbId": "1391021",
       "type": "tmdb",
-      "mediaType": "tv",
-      "title": "新聊斋",
-      "posterPath": "/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg",
-      "backdropPath": "/o8xpiyAPLeVZSRrjoi2YXAerLov.jpg",
-      "releaseDate": "2026-12-16",
-      "description": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
-      "rating": 7.667
+      "mediaType": "movie",
+      "title": "欢迎来龙餐馆",
+      "posterPath": "/2OJX7udqqpk5c82pXXdL2hnny0D.jpg",
+      "backdropPath": "/x4sR1INMC2cy66mrP2HHF10eju1.jpg",
+      "releaseDate": "2026-08-08",
+      "description": "根据真实事件改编。徐福为养家还债远赴中东，在当地结识大堂经理马俊生。两人以地道中国风味招揽食客，令龙餐馆生意兴隆。然而战争爆发，平静生活被打破，他们将如何面对命运的变故？",
+      "rating": 8.635
     },
     {
       "id": "1400940",
@@ -64,7 +76,7 @@
       "backdropPath": "/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
       "releaseDate": "2026-10-19",
       "description": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
-      "rating": 7.731
+      "rating": 7.726
     },
     {
       "id": "279405",
@@ -77,18 +89,6 @@
       "releaseDate": "2026-12-18",
       "description": "冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅，已经身为律师的罗迅与师父针锋相对，成了一对知己知彼的敌手。三年前因一桩旧案，罗迅离开检察院。她再次归来带着一个清晰的目标：打败徐如林。而徐如林坦然接招，二人屡屡交手。随着再遇与对垒，罗迅逐渐意识到徐如林的良苦用心，二人对峙的尖刺被软化，误会逐渐消融。徐如林看到了罗迅的成长，也被她的光芒温暖，二人互相治愈，彼此改变，在不同的阵营里，共同守护了内心的正义。",
       "rating": 9.5
-    },
-    {
-      "id": "310818",
-      "tmdbId": "310818",
-      "type": "tmdb",
-      "mediaType": "tv",
-      "title": "云初令",
-      "posterPath": "/c3vQmkd9ZI2zunuZVwTau82Qtxs.jpg",
-      "backdropPath": "/mNff4Cv49lmJRBqZNAOpWbPUjCw.jpg",
-      "releaseDate": "2026-12-09",
-      "description": "前世，勋贵之女云初下嫁寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她要让欺她之人血债血偿，也要在这乱世之中，为自己而活。",
-      "rating": 7.7
     },
     {
       "id": "297921",
@@ -112,7 +112,7 @@
       "backdropPath": "/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
       "releaseDate": "2026-12-02",
       "description": "1939 年的平行未来世界，在地下乌托邦这座巨型城市，私家侦探雷蒙德·古恩被卷入一起牵涉外星人、谋杀和多媒体明星韦努斯·诺瓦的案件。",
-      "rating": 7.9
+      "rating": 7.863
     },
     {
       "id": "969681",
@@ -124,7 +124,19 @@
       "backdropPath": "/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
       "releaseDate": "2026-07-29",
       "description": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
-      "rating": 8.4
+      "rating": 8.405
+    },
+    {
+      "id": "310818",
+      "tmdbId": "310818",
+      "type": "tmdb",
+      "mediaType": "tv",
+      "title": "云初令",
+      "posterPath": "/c3vQmkd9ZI2zunuZVwTau82Qtxs.jpg",
+      "backdropPath": "/mNff4Cv49lmJRBqZNAOpWbPUjCw.jpg",
+      "releaseDate": "2026-12-09",
+      "description": "前世，勋贵之女云初下嫁寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她要让欺她之人血债血偿，也要在这乱世之中，为自己而活。",
+      "rating": 7.7
     },
     {
       "id": "203483",
@@ -139,18 +151,6 @@
       "rating": 7.167
     },
     {
-      "id": "1368337",
-      "tmdbId": "1368337",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "奥德赛",
-      "posterPath": "/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
-      "backdropPath": "/iDiTY1wA35YWzTmXLTtqaxtN6tc.jpg",
-      "releaseDate": "2026-07-15",
-      "description": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
-      "rating": 8.046
-    },
-    {
       "id": "1339713",
       "tmdbId": "1339713",
       "type": "tmdb",
@@ -163,40 +163,40 @@
       "rating": 8.135
     },
     {
-      "id": "656908",
-      "tmdbId": "656908",
+      "id": "1422041",
+      "tmdbId": "1422041",
       "type": "tmdb",
       "mediaType": "movie",
-      "title": "罗摩衍那：传奇崛起",
-      "posterPath": "/1MLxagPVcCTdHfMP4FiqmnyLnIi.jpg",
-      "backdropPath": "/yHVZncPRZr63mezRX20IyKLrSkv.jpg",
-      "releaseDate": "2026-11-05",
-      "description": "魔王罗波那作恶多端，欲用武力一统三界。毗湿奴神化身罗摩降临凡尘，担起守护众生的重任。十四年流放间罗摩降妖除魔，一步步激怒了罗波那。当妻子悉多被掳走，彻底点燃了罗摩心中的战意。改编自印度古代史诗《罗摩衍那》。",
-      "rating": 7.326
+      "title": "黑球",
+      "posterPath": "/lHKAegGSb6LAoS21Wtr9fSjWhQK.jpg",
+      "backdropPath": "/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
+      "releaseDate": "2026-09-25",
+      "description": "灵感源自阿尔韦托·科内赫罗的戏剧《黑石》，以及费德里科·加西亚·洛尔迦未完成的戏剧《黑球》。1932年、1937年、2017年的西班牙，三个男人，三个时代。他们的命运与性、欲望、痛苦和传承紧密相连。",
+      "rating": 7.757
     },
     {
-      "id": "1401459",
-      "tmdbId": "1401459",
+      "id": "1368337",
+      "tmdbId": "1368337",
       "type": "tmdb",
       "mediaType": "movie",
-      "title": "峡湾",
-      "posterPath": "/wPehV9BD0hnhoXSTyV7uslaqUEu.jpg",
-      "backdropPath": "/rCYzSP07jCA1HuFvrwgaEAPHitT.jpg",
-      "releaseDate": "2026-06-13",
-      "description": "一对虔诚的罗马尼亚裔挪威夫妇带着五个孩子搬到挪威一座小镇，与邻居逐渐熟络。然而，当女儿带着不明伤痕出现在学校，夫妇二人因涉嫌虐待孩子而受到调查。",
-      "rating": 7.3
+      "title": "奥德赛",
+      "posterPath": "/Aj0Uykxj0vhwVsyrRJka0aM3SP1.jpg",
+      "backdropPath": "/iDiTY1wA35YWzTmXLTtqaxtN6tc.jpg",
+      "releaseDate": "2026-07-15",
+      "description": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
+      "rating": 8.046
     },
     {
-      "id": "1381273",
-      "tmdbId": "1381273",
+      "id": "254630",
+      "tmdbId": "254630",
       "type": "tmdb",
-      "mediaType": "movie",
-      "title": "纸老虎",
-      "posterPath": "/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
-      "backdropPath": "/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-      "releaseDate": "2026-11-13",
-      "description": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
-      "rating": 7.084
+      "mediaType": "tv",
+      "title": "12 12 12",
+      "posterPath": "/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
+      "backdropPath": "/ckCaOSGPdM2FqYyMqKlZxGqlGI1.jpg",
+      "releaseDate": "2026-11-12",
+      "description": "一宗劫案，经历12个月密谋、12小时行动。盗贼若在12天内逃过法网，就会从此逍遥法外。故事横跨三条惊心动魄的时间线，一名联邦探员与一名职业罪犯在欧洲展开生死追逐。",
+      "rating": 6.1
     }
   ]
 }
