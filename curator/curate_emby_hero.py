@@ -153,7 +153,13 @@ def load_env_file(path: str | None) -> dict[str, str]:
 
 
 def get_cfg(env_map: dict[str, str], key: str, default: str = "") -> str:
-    return os.environ.get(key, env_map.get(key, default)).strip()
+    val = os.environ.get(key)
+    if val is not None and val.strip() != "":
+        return val.strip()
+    val2 = env_map.get(key)
+    if val2 is not None and val2.strip() != "":
+        return val2.strip()
+    return default.strip()
 
 
 def normalize_title(text: str) -> str:
