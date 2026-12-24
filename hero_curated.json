@@ -1,11 +1,35 @@
 {
   "schemaVersion": 1,
   "generator": "wwplayer-emby-curator/3.0.0",
-  "generatedAt": "2026-12-24T06:01:04+08:00",
-  "expiresAt": "2026-12-25T07:01:04+08:00",
-  "sourceCount": 54,
-  "verifiedInEmbyCount": 36,
+  "generatedAt": "2026-12-25T06:00:41+08:00",
+  "expiresAt": "2026-12-26T07:00:41+08:00",
+  "sourceCount": 56,
+  "verifiedInEmbyCount": 38,
   "items": [
+    {
+      "id": "297430",
+      "tmdbId": "297430",
+      "type": "tmdb",
+      "mediaType": "tv",
+      "title": "紫色大丽花",
+      "posterPath": "/ca6Jb9iBOJqt0w9EQV3mHBjuZc4.jpg",
+      "backdropPath": "/cWzRjD18FjAkFPAkrJGPF7g7oWd.jpg",
+      "releaseDate": "2026-12-24",
+      "description": "中年美丽富婆辛丽花，在婚姻破裂与家庭阴谋中，与背负秘密的年下捞男邱越陷入情感与利益的纠葛，历经欺骗、背叛与重建，最终互相救赎，收获一场爱情美梦。",
+      "rating": 9.0
+    },
+    {
+      "id": "1483525",
+      "tmdbId": "1483525",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "可能的爱",
+      "posterPath": "/7o6hwgUhpWjm1UqLu5IKuXXfxvP.jpg",
+      "backdropPath": "/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
+      "releaseDate": "2026-09-23",
+      "description": "一对失业夫妻遇上一对纪录片导演夫妇，并直面他们内心深处的渴望。",
+      "rating": 7.291
+    },
     {
       "id": "256726",
       "tmdbId": "256726",
@@ -28,43 +52,7 @@
       "backdropPath": "/o8xpiyAPLeVZSRrjoi2YXAerLov.jpg",
       "releaseDate": "2026-12-16",
       "description": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
-      "rating": 7.833
-    },
-    {
-      "id": "1483525",
-      "tmdbId": "1483525",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "可能的爱",
-      "posterPath": "/7o6hwgUhpWjm1UqLu5IKuXXfxvP.jpg",
-      "backdropPath": "/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
-      "releaseDate": "2026-09-23",
-      "description": "一对失业夫妻遇上一对纪录片导演夫妇，并直面他们内心深处的渴望。",
-      "rating": 7.3
-    },
-    {
-      "id": "1623160",
-      "tmdbId": "1623160",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "以他人之名",
-      "posterPath": "/otf6KSuCRVil4ZkQfNuMd0gYnNF.jpg",
-      "backdropPath": "/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
-      "releaseDate": "2026-12-11",
-      "description": "一名男子走进警局自首，却很快揭露一场更大的阴谋，将众人卷入一场与离奇谋杀案有关的诡谲游戏。",
-      "rating": 7.858
-    },
-    {
-      "id": "1391021",
-      "tmdbId": "1391021",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "欢迎来龙餐馆",
-      "posterPath": "/2OJX7udqqpk5c82pXXdL2hnny0D.jpg",
-      "backdropPath": "/x4sR1INMC2cy66mrP2HHF10eju1.jpg",
-      "releaseDate": "2026-08-08",
-      "description": "根据真实事件改编。徐福为养家还债远赴中东，在当地结识大堂经理马俊生。两人以地道中国风味招揽食客，令龙餐馆生意兴隆。然而战争爆发，平静生活被打破，他们将如何面对命运的变故？",
-      "rating": 8.635
+      "rating": 7.8
     },
     {
       "id": "1400940",
@@ -76,19 +64,7 @@
       "backdropPath": "/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
       "releaseDate": "2026-10-19",
       "description": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
-      "rating": 7.726
-    },
-    {
-      "id": "279405",
-      "tmdbId": "279405",
-      "type": "tmdb",
-      "mediaType": "tv",
-      "title": "心诉",
-      "posterPath": "/6wb8lo1pa8PZKHl9wI7SaLTQZ2T.jpg",
-      "backdropPath": "/oZhY9CSogvkBTeSixwOALOxYTSL.jpg",
-      "releaseDate": "2026-12-18",
-      "description": "冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅，已经身为律师的罗迅与师父针锋相对，成了一对知己知彼的敌手。三年前因一桩旧案，罗迅离开检察院。她再次归来带着一个清晰的目标：打败徐如林。而徐如林坦然接招，二人屡屡交手。随着再遇与对垒，罗迅逐渐意识到徐如林的良苦用心，二人对峙的尖刺被软化，误会逐渐消融。徐如林看到了罗迅的成长，也被她的光芒温暖，二人互相治愈，彼此改变，在不同的阵营里，共同守护了内心的正义。",
-      "rating": 9.5
+      "rating": 7.7
     },
     {
       "id": "297921",
@@ -103,16 +79,40 @@
       "rating": 9.0
     },
     {
-      "id": "940009",
-      "tmdbId": "940009",
+      "id": "1457866",
+      "tmdbId": "1457866",
       "type": "tmdb",
       "mediaType": "movie",
-      "title": "雷·古恩：黑暗星城",
-      "posterPath": "/ytFdjG6v1gytDfwIMPGcaDp5jJQ.jpg",
-      "backdropPath": "/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
-      "releaseDate": "2026-12-02",
-      "description": "1939 年的平行未来世界，在地下乌托邦这座巨型城市，私家侦探雷蒙德·古恩被卷入一起牵涉外星人、谋杀和多媒体明星韦努斯·诺瓦的案件。",
-      "rating": 7.863
+      "title": "克里夫·布斯的惊险再冒险",
+      "posterPath": "/9dKbvjMiNHVBCARsyk2r5JEmqCy.jpg",
+      "backdropPath": "/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
+      "releaseDate": "2026-11-24",
+      "description": "1977年的洛杉矶，昔日特技演员克里夫·布斯转行成为好莱坞掮客，专门替圈内名流解决棘手麻烦。一通来自经纪人的电话，将他卷入电视明星、昔日球星与神秘黑帮交织的犯罪风波。",
+      "rating": 7.441
+    },
+    {
+      "id": "279405",
+      "tmdbId": "279405",
+      "type": "tmdb",
+      "mediaType": "tv",
+      "title": "心诉",
+      "posterPath": "/6wb8lo1pa8PZKHl9wI7SaLTQZ2T.jpg",
+      "backdropPath": "/oZhY9CSogvkBTeSixwOALOxYTSL.jpg",
+      "releaseDate": "2026-12-18",
+      "description": "冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅，已经身为律师的罗迅与师父针锋相对，成了一对知己知彼的敌手。三年前因一桩旧案，罗迅离开检察院。她再次归来带着一个清晰的目标：打败徐如林。而徐如林坦然接招，二人屡屡交手。随着再遇与对垒，罗迅逐渐意识到徐如林的良苦用心，二人对峙的尖刺被软化，误会逐渐消融。徐如林看到了罗迅的成长，也被她的光芒温暖，二人互相治愈，彼此改变，在不同的阵营里，共同守护了内心的正义。",
+      "rating": 9.5
+    },
+    {
+      "id": "656908",
+      "tmdbId": "656908",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "罗摩衍那：传奇崛起",
+      "posterPath": "/1MLxagPVcCTdHfMP4FiqmnyLnIi.jpg",
+      "backdropPath": "/yHVZncPRZr63mezRX20IyKLrSkv.jpg",
+      "releaseDate": "2026-11-05",
+      "description": "魔王罗波那作恶多端，欲用武力一统三界。毗湿奴神化身罗摩降临凡尘，担起守护众生的重任。十四年流放间罗摩降妖除魔，一步步激怒了罗波那。当妻子悉多被掳走，彻底点燃了罗摩心中的战意。改编自印度古代史诗《罗摩衍那》。",
+      "rating": 7.396
     },
     {
       "id": "969681",
@@ -124,31 +124,7 @@
       "backdropPath": "/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
       "releaseDate": "2026-07-29",
       "description": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
-      "rating": 8.405
-    },
-    {
-      "id": "310818",
-      "tmdbId": "310818",
-      "type": "tmdb",
-      "mediaType": "tv",
-      "title": "云初令",
-      "posterPath": "/c3vQmkd9ZI2zunuZVwTau82Qtxs.jpg",
-      "backdropPath": "/mNff4Cv49lmJRBqZNAOpWbPUjCw.jpg",
-      "releaseDate": "2026-12-09",
-      "description": "前世，勋贵之女云初下嫁寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她要让欺她之人血债血偿，也要在这乱世之中，为自己而活。",
-      "rating": 7.7
-    },
-    {
-      "id": "203483",
-      "tmdbId": "203483",
-      "type": "tmdb",
-      "mediaType": "tv",
-      "title": "两京十五日",
-      "posterPath": "/oqHkgdVFO9LpGnwTx0zXZcUJ82p.jpg",
-      "backdropPath": "/pFTGCQ3oVhFkuOCjnvCPeVsQBaL.jpg",
-      "releaseDate": "2026-11-20",
-      "description": "该剧改编自马伯庸的同名小说，讲述了大明洪熙元年，当朝太子朱瞻基必须在15天内跑完两千两百余里路，从南京赶至北京去拯救自己，拯救大明的历史传奇故事。",
-      "rating": 7.167
+      "rating": 8.403
     },
     {
       "id": "1339713",
@@ -160,7 +136,19 @@
       "backdropPath": "/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
       "releaseDate": "2026-05-13",
       "description": "一个渴望爱情的浪漫主义者打破神秘的“许愿柳”，希望赢得心仪之人的芳心。当愿望如愿实现，他却发现，有些欲望背后隐藏着黑暗而可怕的代价。",
-      "rating": 8.135
+      "rating": 8.1
+    },
+    {
+      "id": "1585239",
+      "tmdbId": "1585239",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "夜店小子",
+      "posterPath": "/qqyBaNdquQ7dZAngX50uYBtTElG.jpg",
+      "backdropPath": "/4gOsPyhL50VaSpmHXffquJsbYQB.jpg",
+      "releaseDate": "2026-11-04",
+      "description": "一个事业失败的派对发起人被迫照顾一个他此前根本不知道自己有的儿子，人生面临大转折。",
+      "rating": 7.9
     },
     {
       "id": "1422041",
@@ -172,7 +160,7 @@
       "backdropPath": "/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
       "releaseDate": "2026-09-25",
       "description": "灵感源自阿尔韦托·科内赫罗的戏剧《黑石》，以及费德里科·加西亚·洛尔迦未完成的戏剧《黑球》。1932年、1937年、2017年的西班牙，三个男人，三个时代。他们的命运与性、欲望、痛苦和传承紧密相连。",
-      "rating": 7.757
+      "rating": 7.8
     },
     {
       "id": "1368337",
@@ -184,7 +172,7 @@
       "backdropPath": "/iDiTY1wA35YWzTmXLTtqaxtN6tc.jpg",
       "releaseDate": "2026-07-15",
       "description": "特洛伊战争结束后，伊萨卡国王奥德修斯率领部下踏上漫长的归乡之旅。一路上，他们历经重重磨难与恐怖威胁，奥德修斯也因自己的抉择而陷入挣扎，开始怀疑自己是否还能、又是否应该回到妻子和儿子身边。改编自古希腊诗人荷马的同名史诗。",
-      "rating": 8.046
+      "rating": 8.045
     },
     {
       "id": "254630",
@@ -193,10 +181,22 @@
       "mediaType": "tv",
       "title": "12 12 12",
       "posterPath": "/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
-      "backdropPath": "/ckCaOSGPdM2FqYyMqKlZxGqlGI1.jpg",
+      "backdropPath": "/z4yapsAbr8wV7BnMyhB8CzYOevJ.jpg",
       "releaseDate": "2026-11-12",
       "description": "一宗劫案，经历12个月密谋、12小时行动。盗贼若在12天内逃过法网，就会从此逍遥法外。故事横跨三条惊心动魄的时间线，一名联邦探员与一名职业罪犯在欧洲展开生死追逐。",
-      "rating": 6.1
+      "rating": 6.2
+    },
+    {
+      "id": "1381273",
+      "tmdbId": "1381273",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "纸老虎",
+      "posterPath": "/t13FqN83IPYGfMAxaRuDt0YiGfn.jpg",
+      "backdropPath": "/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+      "releaseDate": "2026-11-13",
+      "description": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
+      "rating": 7.067
     }
   ]
 }
