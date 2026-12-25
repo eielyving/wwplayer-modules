@@ -1,23 +1,11 @@
 {
   "schemaVersion": 1,
   "generator": "wwplayer-emby-curator/3.0.0",
-  "generatedAt": "2026-12-25T06:00:41+08:00",
-  "expiresAt": "2026-12-26T07:00:41+08:00",
-  "sourceCount": 56,
-  "verifiedInEmbyCount": 38,
+  "generatedAt": "2026-12-26T06:01:15+08:00",
+  "expiresAt": "2026-12-27T07:01:15+08:00",
+  "sourceCount": 55,
+  "verifiedInEmbyCount": 37,
   "items": [
-    {
-      "id": "297430",
-      "tmdbId": "297430",
-      "type": "tmdb",
-      "mediaType": "tv",
-      "title": "紫色大丽花",
-      "posterPath": "/ca6Jb9iBOJqt0w9EQV3mHBjuZc4.jpg",
-      "backdropPath": "/cWzRjD18FjAkFPAkrJGPF7g7oWd.jpg",
-      "releaseDate": "2026-12-24",
-      "description": "中年美丽富婆辛丽花，在婚姻破裂与家庭阴谋中，与背负秘密的年下捞男邱越陷入情感与利益的纠葛，历经欺骗、背叛与重建，最终互相救赎，收获一场爱情美梦。",
-      "rating": 9.0
-    },
     {
       "id": "1483525",
       "tmdbId": "1483525",
@@ -28,7 +16,31 @@
       "backdropPath": "/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
       "releaseDate": "2026-09-23",
       "description": "一对失业夫妻遇上一对纪录片导演夫妇，并直面他们内心深处的渴望。",
-      "rating": 7.291
+      "rating": 7.295
+    },
+    {
+      "id": "1623160",
+      "tmdbId": "1623160",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "En nombre de otro",
+      "posterPath": "/n4dQX2kYjni6UUHVcgHBJzaGiux.jpg",
+      "backdropPath": "/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
+      "releaseDate": "2026-12-11",
+      "description": "一名男子走进警局自首，却很快揭露一场更大的阴谋，将众人卷入一场与离奇谋杀案有关的诡谲游戏。",
+      "rating": 7.823
+    },
+    {
+      "id": "1400940",
+      "tmdbId": "1400940",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "泥面人",
+      "posterPath": "/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
+      "backdropPath": "/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
+      "releaseDate": "2026-10-19",
+      "description": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
+      "rating": 7.717
     },
     {
       "id": "256726",
@@ -41,30 +53,6 @@
       "releaseDate": "2026-12-11",
       "description": "几个出身平凡的好友抓住机会，闯荡 20 世纪 70 年代韩国光鲜亮丽的演艺圈，凭借一股不服输的韧劲，力争闯出一番名堂。",
       "rating": 7.8
-    },
-    {
-      "id": "284200",
-      "tmdbId": "284200",
-      "type": "tmdb",
-      "mediaType": "tv",
-      "title": "新聊斋",
-      "posterPath": "/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg",
-      "backdropPath": "/o8xpiyAPLeVZSRrjoi2YXAerLov.jpg",
-      "releaseDate": "2026-12-16",
-      "description": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
-      "rating": 7.8
-    },
-    {
-      "id": "1400940",
-      "tmdbId": "1400940",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "泥面人",
-      "posterPath": "/8AKvV4bJsfUBUZ7cgW41iv3EYaG.jpg",
-      "backdropPath": "/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
-      "releaseDate": "2026-10-19",
-      "description": "好莱坞新星马特·哈根遭犯罪头目毁容后，为恢复容貌接受先进治疗，却意外陷入疯狂，走上复仇之路。改编自DC漫画旗下角色泥面人及相关漫画。",
-      "rating": 7.7
     },
     {
       "id": "297921",
@@ -88,19 +76,19 @@
       "backdropPath": "/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
       "releaseDate": "2026-11-24",
       "description": "1977年的洛杉矶，昔日特技演员克里夫·布斯转行成为好莱坞掮客，专门替圈内名流解决棘手麻烦。一通来自经纪人的电话，将他卷入电视明星、昔日球星与神秘黑帮交织的犯罪风波。",
-      "rating": 7.441
+      "rating": 7.369
     },
     {
-      "id": "279405",
-      "tmdbId": "279405",
+      "id": "284200",
+      "tmdbId": "284200",
       "type": "tmdb",
       "mediaType": "tv",
-      "title": "心诉",
-      "posterPath": "/6wb8lo1pa8PZKHl9wI7SaLTQZ2T.jpg",
-      "backdropPath": "/oZhY9CSogvkBTeSixwOALOxYTSL.jpg",
-      "releaseDate": "2026-12-18",
-      "description": "冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅，已经身为律师的罗迅与师父针锋相对，成了一对知己知彼的敌手。三年前因一桩旧案，罗迅离开检察院。她再次归来带着一个清晰的目标：打败徐如林。而徐如林坦然接招，二人屡屡交手。随着再遇与对垒，罗迅逐渐意识到徐如林的良苦用心，二人对峙的尖刺被软化，误会逐渐消融。徐如林看到了罗迅的成长，也被她的光芒温暖，二人互相治愈，彼此改变，在不同的阵营里，共同守护了内心的正义。",
-      "rating": 9.5
+      "title": "新聊斋",
+      "posterPath": "/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg",
+      "backdropPath": "/o8xpiyAPLeVZSRrjoi2YXAerLov.jpg",
+      "releaseDate": "2026-12-16",
+      "description": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
+      "rating": 7.8
     },
     {
       "id": "656908",
@@ -112,55 +100,7 @@
       "backdropPath": "/yHVZncPRZr63mezRX20IyKLrSkv.jpg",
       "releaseDate": "2026-11-05",
       "description": "魔王罗波那作恶多端，欲用武力一统三界。毗湿奴神化身罗摩降临凡尘，担起守护众生的重任。十四年流放间罗摩降妖除魔，一步步激怒了罗波那。当妻子悉多被掳走，彻底点燃了罗摩心中的战意。改编自印度古代史诗《罗摩衍那》。",
-      "rating": 7.396
-    },
-    {
-      "id": "969681",
-      "tmdbId": "969681",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "蜘蛛侠：崭新之日",
-      "posterPath": "/9zFVOpQ0QSg0pOHQdFtNj7NDamp.jpg",
-      "backdropPath": "/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
-      "releaseDate": "2026-07-29",
-      "description": "彼得·帕克以蜘蛛侠的身份全职打击犯罪，但在一个无人记得他的世界里，看着昔日好友各自开启新生活的压力，正引发他无法掌控的变化。而这场蜕变，或许也是阻止威胁城市及他所爱之人的强大隐形反派的唯一希望。改编自漫威漫画旗下角色蜘蛛侠及相关漫画。",
-      "rating": 8.403
-    },
-    {
-      "id": "1339713",
-      "tmdbId": "1339713",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "痴迷",
-      "posterPath": "/32HbiLe4AWBqsM7WrYEYpL3oHmS.jpg",
-      "backdropPath": "/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
-      "releaseDate": "2026-05-13",
-      "description": "一个渴望爱情的浪漫主义者打破神秘的“许愿柳”，希望赢得心仪之人的芳心。当愿望如愿实现，他却发现，有些欲望背后隐藏着黑暗而可怕的代价。",
-      "rating": 8.1
-    },
-    {
-      "id": "1585239",
-      "tmdbId": "1585239",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "夜店小子",
-      "posterPath": "/qqyBaNdquQ7dZAngX50uYBtTElG.jpg",
-      "backdropPath": "/4gOsPyhL50VaSpmHXffquJsbYQB.jpg",
-      "releaseDate": "2026-11-04",
-      "description": "一个事业失败的派对发起人被迫照顾一个他此前根本不知道自己有的儿子，人生面临大转折。",
-      "rating": 7.9
-    },
-    {
-      "id": "1422041",
-      "tmdbId": "1422041",
-      "type": "tmdb",
-      "mediaType": "movie",
-      "title": "黑球",
-      "posterPath": "/lHKAegGSb6LAoS21Wtr9fSjWhQK.jpg",
-      "backdropPath": "/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
-      "releaseDate": "2026-09-25",
-      "description": "灵感源自阿尔韦托·科内赫罗的戏剧《黑石》，以及费德里科·加西亚·洛尔迦未完成的戏剧《黑球》。1932年、1937年、2017年的西班牙，三个男人，三个时代。他们的命运与性、欲望、痛苦和传承紧密相连。",
-      "rating": 7.8
+      "rating": 7.4
     },
     {
       "id": "1368337",
@@ -175,16 +115,28 @@
       "rating": 8.045
     },
     {
-      "id": "254630",
-      "tmdbId": "254630",
+      "id": "1339713",
+      "tmdbId": "1339713",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "痴迷",
+      "posterPath": "/32HbiLe4AWBqsM7WrYEYpL3oHmS.jpg",
+      "backdropPath": "/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
+      "releaseDate": "2026-05-13",
+      "description": "一个渴望爱情的浪漫主义者打破神秘的“许愿柳”，希望赢得心仪之人的芳心。当愿望如愿实现，他却发现，有些欲望背后隐藏着黑暗而可怕的代价。",
+      "rating": 8.133
+    },
+    {
+      "id": "296244",
+      "tmdbId": "296244",
       "type": "tmdb",
       "mediaType": "tv",
-      "title": "12 12 12",
-      "posterPath": "/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
-      "backdropPath": "/z4yapsAbr8wV7BnMyhB8CzYOevJ.jpg",
-      "releaseDate": "2026-11-12",
-      "description": "一宗劫案，经历12个月密谋、12小时行动。盗贼若在12天内逃过法网，就会从此逍遥法外。故事横跨三条惊心动魄的时间线，一名联邦探员与一名职业罪犯在欧洲展开生死追逐。",
-      "rating": 6.2
+      "title": "弗里斯科之王",
+      "posterPath": "/scTaQfpDxon6junpUPL1WVj7TcN.jpg",
+      "backdropPath": "/4rBugdmBu7ZgrWnh5Gp5qgwvdQ.jpg",
+      "releaseDate": "2026-12-18",
+      "description": "新奥尔良黑帮分子小拉塞尔·李·华盛顿来到德克萨斯州弗里斯科，在那里，他凭借一个雄心勃勃的门徒、一个忠诚的司机和一个不断壮大的古怪合作伙伴网络，将小生意发展成了大生意。《塔尔萨之王》衍生剧集。",
+      "rating": 8.673
     },
     {
       "id": "1381273",
@@ -196,7 +148,55 @@
       "backdropPath": "/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
       "releaseDate": "2026-11-13",
       "description": "1986年的纽约皇后区，两兄弟联手参与一桩与俄罗斯黑手党有关的灰色交易。原本看似美好的致富契机逐渐演变成噩梦，家庭、尊严与兄弟情谊均面临严峻考验。",
-      "rating": 7.067
+      "rating": 7.056
+    },
+    {
+      "id": "346619",
+      "tmdbId": "346619",
+      "type": "tmdb",
+      "mediaType": "tv",
+      "title": "三体短篇集：平行之境",
+      "posterPath": "/gUwZWmOO5rsRQPooHqa3HT6w5lY.jpg",
+      "backdropPath": "/wENLL5wI8irpGSd2NbSC99Cg4b9.jpg",
+      "releaseDate": "2026-12-23",
+      "description": "《三体短篇集：平行之境》基于刘慈欣原著宏阔的科幻世界观，以六个独立成章、风格各异的动画短片，从原著的哲理寓言、历史缝隙与未来推演中延展全新叙事，共同聚焦极端环境下人性的抉择，开拓中式科幻的多元视觉表达。故事或叩问科学信仰重建之勇，或以大时代中普通人的视角探求文明前路，进一步拓展国创科幻的内容边界。",
+      "rating": 0.0
+    },
+    {
+      "id": "1437696",
+      "tmdbId": "1437696",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "故土",
+      "posterPath": "/fZS9t0ve4mAFnMfkbH2pKsdAq1u.jpg",
+      "backdropPath": "/zKoBjLggS4v22a9ZiCvmLaZrht7.jpg",
+      "releaseDate": "2026-06-19",
+      "description": "改编灵感涉及托马斯·曼的真实经历及其传记素材。1949年，诺贝尔文学奖得主托马斯·曼结束16年的美国流亡，首次重返战后的德国。他与女儿埃丽卡·曼驱车穿越满目疮痍的德国，从美军控制的法兰克福前往苏联控制的魏玛。旅途中，父女二人也重新面对彼此复杂的情感与家庭裂痕。",
+      "rating": 7.0
+    },
+    {
+      "id": "310818",
+      "tmdbId": "310818",
+      "type": "tmdb",
+      "mediaType": "tv",
+      "title": "云初令",
+      "posterPath": "/c3vQmkd9ZI2zunuZVwTau82Qtxs.jpg",
+      "backdropPath": "/mNff4Cv49lmJRBqZNAOpWbPUjCw.jpg",
+      "releaseDate": "2026-12-09",
+      "description": "前世，勋贵之女云初下嫁寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她要让欺她之人血债血偿，也要在这乱世之中，为自己而活。",
+      "rating": 8.0
+    },
+    {
+      "id": "1585239",
+      "tmdbId": "1585239",
+      "type": "tmdb",
+      "mediaType": "movie",
+      "title": "夜店小子",
+      "posterPath": "/qqyBaNdquQ7dZAngX50uYBtTElG.jpg",
+      "backdropPath": "/4gOsPyhL50VaSpmHXffquJsbYQB.jpg",
+      "releaseDate": "2026-11-04",
+      "description": "一个事业失败的派对发起人被迫照顾一个他此前根本不知道自己有的儿子，人生面临大转折。",
+      "rating": 7.9
     }
   ]
 }
